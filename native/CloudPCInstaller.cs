@@ -1,3 +1,4 @@
+﻿// Copyright (c) 2026 funstryy. All Rights Reserved. Proprietary License (see LICENSE) - Personal use only; no reproduction, modification, or redistribution without written permission.
 using System;
 using System.Diagnostics;
 using System.Drawing;

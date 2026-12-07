@@ -1,5 +1,9 @@
 ﻿# CloudPC - Self-Hosted GPU-Accelerated Cloud PC & Studio Collaboration Suite
 
+> [!IMPORTANT]
+> **Proprietary Software - All Rights Reserved (Copyright (c) 2026 funstryy).**
+> CloudPC is free to download and run for **personal, non-commercial use only**. You may **not** copy, modify, reproduce, re-upload, rebrand, redistribute, or build derivative works from this project or its source code without explicit written permission. See [LICENSE](LICENSE).
+
 **CloudPC** is a 100% self-hosted, zero-browser, zero-Tailscale native Windows desktop suite that turns any strong Windows desktop PC into a private, GPU-accelerated Cloud PC for a friend on a low-end laptop - complete with ultra-low-latency streaming, multi-cursor studio collaboration, fast file transfer, screen sharing, and reverse USB/webcam passthrough.
 
 ---
