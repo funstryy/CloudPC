@@ -98,3 +98,9 @@ No Visual Studio or `.NET SDK` is needed - Windows includes `csc.exe` out of the
 - `native/` - C# source code (`HostApp.cs`, `ClientApp.cs`, `FLCoOpMidiBridge.cs`), icon generator, manifest, and `build-apps.ps1`
 - `scripts/` - PowerShell automation (`install-host.ps1`, `enable-hyperv.ps1`, `create-vm.ps1`, `sync-gpu-drivers.ps1`, `install-engine.ps1`, `guest-setup.ps1`, `fix-first-boot.ps1`, `vm-control.ps1`, `vm-reset.ps1`)
 - `fl-coop/` - FL Studio Python MIDI sync controller script
+
+---
+
+## License
+
+Copyright (c) 2026 funstryy. **All Rights Reserved.** See [LICENSE](LICENSE) for full terms. You may download and use CloudPC for personal, non-commercial use, but you may not copy, modify, reproduce, redistribute, or create derivative works from this project without explicit written permission.
