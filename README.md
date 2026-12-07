@@ -6,12 +6,16 @@
 
 ## Why CloudPC Was Built
 
-Modern cloud gaming and remote workstation services (Shadow, Parsec Teams, GeForce NOW, etc.) charge steep monthly subscriptions, restrict what software you can install, or throttle studio/DAW workflows. Meanwhile, many people already have a capable desktop PC sitting at home while a friend or collaborator is stuck on a low-end laptop that can't run modern games or heavy DAW projects like FL Studio.
+CloudPC started with a simple real-life problem: I had a solid desktop PC with a dedicated GPU, while my close friend was stuck on a low-end laptop that struggled to run modern games or heavy FL Studio projects. We wanted to play games together and make beats in FL Studio without him having to buy a new PC or pay monthly for some restricted cloud gaming subscription.
 
-**CloudPC was built to solve that directly:**
-- **Zero monthly fees & 100% self-hosted** - runs entirely on your own hardware using Windows Hyper-V GPU Partitioning (**GPU-PV**), so the host user can keep using their desktop normally while the guest gets an invisible, hardware-accelerated Windows 10 VM sharing the host GPU.
-- **Zero browser UIs & zero third-party VPNs** - both `CloudPC-Host.exe` and `CloudPC-Client.exe` are lightweight, native C# WinForms desktop executables compiled with Windows' built-in `.NET Framework 4.8` compiler (`csc.exe`) with no Node.js or `.NET SDK` required.
-- **Built for both Gaming and Music Production** - includes **FL CO-OP** (60 Hz multi-cursor studio overlay + MIDI bridge sync), **Fast File Drop**, **Low-Lag Screen Share**, and **Reverse USB/Webcam Passthrough** so two people can play games or produce beats together seamlessly.
+Existing tools always came with a catch. Remote desktop apps either took over my own screen so I couldn't use my PC at the same time, required third-party VPNs like Tailscale, ran inside clunky browser tabs, or made my friend go through a complicated setup just to connect.
+
+So I built **CloudPC** from the ground up to work the way it actually should:
+- **Invisible GPU-accelerated Windows VM (Hyper-V GPU-PV):** My friend gets a full, hardware-accelerated Windows 10 PC running invisibly in the background on my GPU, while I keep using my own desktop normally.
+- **One single `.exe` for your friend:** Zero browser UIs, zero Tailscale, zero monthly fees, and no complicated setup. You customize and build one standalone `.exe` on the host, send it to your friend, and they just double-click it to connect.
+- **Made for both gaming and making music together:** Beyond low-latency gaming via Apollo and Moonlight, I built in **FL CO-OP** (a 60 Hz multi-cursor studio overlay and MIDI sync bridge), **Fast File Drop**, **Low-Lag Screen Share**, and **Reverse USB/Webcam Passthrough** so two friends can game or produce together from anywhere.
+
+I made this public version so anyone with a decent desktop PC can share a real Cloud PC with their own friends the exact same way.
 
 ---
 
