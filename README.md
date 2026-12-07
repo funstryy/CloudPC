@@ -15,40 +15,70 @@ Modern cloud gaming and remote workstation services (Shadow, Parsec Teams, GeFor
 
 ---
 
-## What's Included (Both Ends)
+## Requirements
 
-### 1. Host Side (`CloudPC-Host.exe`)
-- **Hyper-V Unlocker & Automated VM Builder (`scripts/enable-hyperv.ps1`, `scripts/create-vm.ps1`):** Enables Hyper-V (even on Windows 10 Home via DISM) and builds a clean, hands-free Windows 10 VM from any Windows 10 ISO with automatic GPU-PV driver syncing (`scripts/sync-gpu-drivers.ps1`).
-- **One-Click Stream Engine Installer (`scripts/install-engine.ps1`, `scripts/guest-setup.ps1`):** Uses PowerShell Direct to install and configure **Apollo** (Sunshine fork) + **ViGEmBus** virtual controller driver + hardware HEVC/H.264 low-latency encoding inside the VM automatically.
-- **Built-In TCP/UDP Relay Bridge:** Forwards streaming, pairing, file drop, screen share, FL CO-OP, and USB passthrough traffic straight into the Hyper-V VM's internal IP with zero manual NAT headaches.
-- **App Builder Studio:** Customize the client's name, subtitle, accent color, host IP, and secret token, then compile a personalized single-file `CloudPC-Client.exe` with one click to send to your friend.
-- **Save Clean Backup & Full Reset (`scripts/vm-reset.ps1`):** Take a clean Hyper-V checkpoint of your configured VM and reset back to it anytime.
+### Host PC
+- **OS:** Windows 10 or Windows 11 (Home or Pro — Home is unlocked automatically by the installer)
+- **CPU:** 6+ cores recommended with Virtualization (`SVM` / `VT-x`) enabled in BIOS
+- **RAM:** 16 GB+ recommended (32 GB ideal)
+- **GPU:** Dedicated AMD, NVIDIA, or Intel GPU (shared invisibly with the VM via Hyper-V GPU-PV)
+- **Storage:** ~60 GB free space on a secondary drive (or `C:`) + a **Windows 10 x64 ISO**
 
-### 2. Client Side (`CloudPC-Client.exe`)
-- **Single-File Native Desktop App:** Zero installation required — your friend just downloads and runs one `.exe`.
-- **One-Click Moonlight Setup & Pairing:** Automatically downloads Moonlight, pairs with the host's Apollo server, and launches into the Cloud PC with selectable bandwidth/quality presets (`Low`, `Smooth`, `High`) and dual-monitor support.
-- **Fast File Drop:** Drag-and-drop or send/download files directly between the client laptop and the host's shared folder.
-- **Low-Lag Screen Share & Reverse USB/Webcam Passthrough:** Share the client's screen or pass through a local webcam/USB device back to the host.
-
-### 3. FL CO-OP Studio Collaboration (`FLCoOp-MidiBridge.exe` & `fl-coop/device_FLCoOpSync.py`)
-- **60 Hz Multi-Cursor Overlay:** Transparent click-through overlay allowing two collaborators to point, click, and work together inside FL Studio in real time.
-- **Bidirectional MIDI Sync Bridge:** Bridges virtual MIDI ports over UDP (`4786`) alongside the FL Studio Python controller script (`fl-coop/device_FLCoOpSync.py`).
+### Client Laptop
+- Any Windows 10/11 laptop (even a low-end dual-core Intel HD Graphics laptop)
 
 ---
 
-## Quick Start
+## Complete Step-by-Step Setup Tutorial
 
-### On the Host PC (Windows 10/11 with a dedicated GPU)
-1. Download or clone this repository.
-2. Run **`CloudPC-Host.exe`** (as Administrator) or double-click **`Launch-CloudPC.bat`**.
-3. Follow the built-in steps: **Enable Hyper-V** → **Create Cloud PC VM** (select your Windows 10 ISO) → **Install Stream Engine**.
-4. Open the **App Builder** tab in `CloudPC-Host.exe`, enter your public IP (and forward the required ports on your router), and click **Build Client** to generate a ready-to-run `CloudPC-Client.exe` for your friend.
+### Part 1 — Install CloudPC on the Host PC (1-Click Installer)
+1. Download the latest release (`CloudPC-v1.0.0-Full.zip`) from the **[Releases](https://github.com/funstryy/CloudPC/releases)** page and extract it anywhere.
+2. Double-click **`Install-CloudPC-Host.bat`** and accept the Administrator prompt.
+   - This automatically installs CloudPC to `C:\CloudPC`, creates Desktop & Start Menu shortcuts, opens all required Windows Defender Firewall ports, checks/enables **Hyper-V**, and launches **`CloudPC-Host.exe`**.
+3. If Hyper-V was just enabled, **restart your PC** and then open **CloudPC Host** from your Desktop.
 
-### On the Client Laptop
-1. Run **`CloudPC-Client.exe`**.
-2. Click **Install Viewer** (first time only), **Pair**, and **Launch Cloud PC**.
+### Part 2 — Create the GPU-Accelerated Cloud PC VM
+1. Inside **`CloudPC-Host.exe`**, go to the **VM Setup** tab.
+2. Select your **Windows 10 x64 ISO** and choose where to store the virtual disk (recommended: a drive with 60+ GB free, e.g. `D:\CloudPC-VMs`).
+3. Click **Create Cloud PC VM**. CloudPC will automatically create the Hyper-V VM, install Windows 10 hands-free, and sync your host GPU drivers into the VM via **GPU-PV**.
+4. *(Tip)* If the VM ever stalls on first-boot "Getting ready" with GPU-PV attached, run **`Fix-First-Boot.bat`** to temporarily detach GPU-PV until Windows finishes first boot, then re-attach it.
 
-### Building from Source
+### Part 3 — Install the Stream Engine Inside the VM
+1. Once the VM is running and shows an internal IP in `CloudPC-Host.exe`, click **Install Stream Engine**.
+2. CloudPC uses PowerShell Direct to automatically install and configure **Apollo** (low-latency Sunshine fork), **ViGEmBus** (virtual Xbox/PS controller support), and hardware HEVC/H.264 encoding inside the VM.
+3. Click **Save Clean Backup** to take a Hyper-V checkpoint so you can reset the VM to a clean state anytime.
+
+### Part 4 — Port Forward Your Router (For Remote Friends)
+In your router's Port Forwarding settings, forward the following ports to your **Host PC's local LAN IP** (e.g. `192.168.1.x`):
+
+| Protocol | Ports | Purpose |
+| :--- | :--- | :--- |
+| **TCP** | `47984`, `47989`, `47990`, `48010` | Apollo / Moonlight Pairing & Control |
+| **UDP** | `47998–48010` | Low-Latency Video, Audio & Gamepad Stream |
+| **TCP & UDP** | `4780–4786` | Host API, File Drop, Screen Share, FL CO-OP & MIDI Sync |
+| **TCP** | `7575` | Reverse USB / Webcam Passthrough |
+
+*(Note: `CloudPC-Host.exe` runs a built-in Relay Bridge that automatically forwards traffic from your Host PC into the Hyper-V VM's internal IP — you only ever port-forward to your Host PC!)*
+
+### Part 5 — Build a Personalized Single-File Client for Your Friend
+1. In **`CloudPC-Host.exe`**, open the **App Builder** tab.
+2. Customize your friend's **Cloud PC Name**, **Subtitle**, **Theme Accent Color**, **Host Public IP**, and **Secret Token**.
+3. Click **Build Client App**. CloudPC compiles a single, standalone **`CloudPC-Client.exe`** with your settings baked in.
+4. Send that single `.exe` to your friend.
+
+### Part 6 — Connect from the Client Laptop
+1. Your friend double-clicks **`CloudPC-Client.exe`** (no installation needed).
+2. Click **Install Viewer** (first time only — downloads Moonlight automatically).
+3. Click **Pair** and enter the 4-digit PIN inside the Host's Apollo pairing prompt.
+4. Pick a quality preset (**Low**, **Smooth**, or **High**) and click **Launch Cloud PC**!
+
+### Part 7 — Optional: FL Studio CO-OP Setup
+- Click **FL CO-OP** in `CloudPC-Host.exe` to enable the 60 Hz multi-cursor transparent overlay so both users can point and click in FL Studio simultaneously.
+- For bidirectional MIDI sync, copy `fl-coop/device_FLCoOpSync.py` into FL Studio's `Settings\Hardware\FLCoOpSync\` folder and run **`FLCoOp-MidiBridge.exe`**.
+
+---
+
+## Building from Source
 No Visual Studio or `.NET SDK` is needed — Windows includes `csc.exe` out of the box:
 ```powershell
 .\native\build-apps.ps1 -FriendlyName "My Cloud PC" -HostIp "YOUR_PUBLIC_IP" -SecretToken "your-secret-token"
@@ -57,9 +87,10 @@ No Visual Studio or `.NET SDK` is needed — Windows includes `csc.exe` out of t
 ---
 
 ## Repository Structure
+- `Install-CloudPC-Host.bat` — 1-Click elevated Host Installer
 - `CloudPC-Host.exe` — Compiled native Host Manager
 - `CloudPC-Client.exe` — Compiled generic native Client App
 - `FLCoOp-MidiBridge.exe` — Compiled UDP MIDI sync bridge
 - `native/` — C# source code (`HostApp.cs`, `ClientApp.cs`, `FLCoOpMidiBridge.cs`), icon generator, manifest, and `build-apps.ps1`
-- `scripts/` — PowerShell automation for Hyper-V, VM creation, GPU-PV driver sync, Apollo/ViGEmBus setup, first-boot fixes, and VM checkpoint reset
+- `scripts/` — PowerShell automation (`install-host.ps1`, `enable-hyperv.ps1`, `create-vm.ps1`, `sync-gpu-drivers.ps1`, `install-engine.ps1`, `guest-setup.ps1`, `fix-first-boot.ps1`, `vm-control.ps1`, `vm-reset.ps1`)
 - `fl-coop/` — FL Studio Python MIDI sync controller script
