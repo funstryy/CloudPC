@@ -31,10 +31,10 @@ Modern cloud gaming and remote workstation services (Shadow, Parsec Teams, GeFor
 
 ## Complete Step-by-Step Setup Tutorial
 
-### Part 1 - Install CloudPC on the Host PC (1-Click Installer)
-1. Download the latest release (`CloudPC-v1.0.0-Full.zip`) from the **[Releases](https://github.com/funstryy/CloudPC/releases)** page and extract it anywhere.
-2. Double-click **`Install-CloudPC-Host.bat`** and accept the Administrator prompt.
-   - This automatically installs CloudPC to `C:\CloudPC`, creates Desktop & Start Menu shortcuts, opens all required Windows Defender Firewall ports, checks/enables **Hyper-V**, and launches **`CloudPC-Host.exe`**.
+### Part 1 - Install CloudPC on the Host PC (GUI Installer)
+1. Download **`CloudPC-Installer.exe`** from the **[Releases](https://github.com/funstryy/CloudPC/releases)** page.
+2. Double-click **`CloudPC-Installer.exe`**, accept the Administrator prompt, choose your install folder (default `C:\CloudPC`), and click **Install CloudPC**.
+   - This automatically extracts the full CloudPC suite, creates Desktop & Start Menu shortcuts, opens all required Windows Defender Firewall ports, checks/enables **Hyper-V**, and launches **`CloudPC-Host.exe`**.
 3. If Hyper-V was just enabled, **restart your PC** and then open **CloudPC Host** from your Desktop.
 
 ### Part 2 - Create the GPU-Accelerated Cloud PC VM
