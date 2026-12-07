@@ -1,5 +1,7 @@
 ﻿# CloudPC - Self-Hosted GPU-Accelerated Cloud PC & Studio Collaboration Suite
 
+**Join Paincord (Main Discord):** https://discord.gg/5tRnuD76Gj
+
 > [!IMPORTANT]
 > **Proprietary Software - All Rights Reserved (Copyright (c) 2026 funstryy).**
 > CloudPC is free to download and run for **personal, non-commercial use only**. You may **not** copy, modify, reproduce, re-upload, rebrand, redistribute, or build derivative works from this project or its source code without explicit written permission. See [LICENSE](LICENSE).
