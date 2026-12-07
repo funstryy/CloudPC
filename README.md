@@ -108,6 +108,13 @@ No Visual Studio or `.NET SDK` is needed - Windows includes `csc.exe` out of the
 
 ---
 
+## Community & Support
+
+Join our main Discord server (**Paincord**) for CloudPC updates, help, and community discussions:
+https://discord.gg/5tRnuD76Gj
+
+---
+
 ## License
 
 Copyright (c) 2026 funstryy. **All Rights Reserved.** See [LICENSE](LICENSE) for full terms. You may download and use CloudPC for personal, non-commercial use, but you may not copy, modify, reproduce, redistribute, or create derivative works from this project without explicit written permission.
