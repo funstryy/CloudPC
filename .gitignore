@@ -1,0 +1,11 @@
+client-config.json
+host-debug.log
+*.log
+*.old*.exe
+cloudpc-host.rar
+shared-files/
+node_modules/
+Alijah-CloudPC.exe
+Alijah-YartPc.exe
+CloudPC-Host.exe
+Alijah-YartPc.zip
