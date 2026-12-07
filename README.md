@@ -35,6 +35,9 @@ I made this public version so anyone with a decent desktop PC can share a real C
 ### Client Laptop
 - Any Windows 10/11 laptop (even a low-end dual-core Intel HD Graphics laptop)
 
+> [!NOTE]
+> **Anti-Cheat & Virtual Machine Compatibility:** CloudPC runs your guest desktop inside a standard Windows Hyper-V virtual machine and **does not include any anti-cheat bypass or VM spoofing tools**. Games with strict kernel-level anti-cheat systems that block virtual machines will not run out of the box. CloudPC is built for VM-compatible games, creative software, and studio collaboration (such as FL Studio).
+
 ---
 
 ## Complete Step-by-Step Setup Tutorial
